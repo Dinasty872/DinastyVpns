@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>DinastyVPN — Свобода в каждом подключении</title>
+
+<meta name="description"
+content="DinastyVPN — 5 стран, до 3 устройств, 3 дня бесплатно. Подписка от 25 рублей.">
+
+<meta name="theme-color" content="#090811">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2/dist/globe.gl.min.js"></script>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root {
+  --bg:#080810;
+  --panel:#12111e;
+  --purple:#985bff;
+  --light:#c39aff;
+  --muted:#a5a1b7;
+  --line:#ffffff12;
+  --green:#70efb5;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  background:var(--bg);
+  color:white;
+  font-family:Manrope,Arial,sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(
+      ellipse at 80% 15%,
+      #782cff28,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 10% 70%,
+      #4d1fa122,
+      transparent 45%
+    );
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+.container {
+  width:min(1200px,91%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#080810e6;
+  backdrop-filter:blur(25px);
+  border-bottom:1px solid var(--line);
+}
+
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  min-height:80px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo svg {
+  width:37px;
+  filter:drop-shadow(0 0 10px #985bff70);
+}
+
+.logo span {
+  color:var(--purple);
+}
+
+.navigation {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.navigation a {
+  color:var(--muted);
+  font-size:14px;
+  transition:.25s;
+}
+
+.navigation a:hover {
+  color:white;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 26px;
+  font-size:15px;
+  font-weight:800;
+  border-radius:15px;
+  border:1px solid transparent;
+  background:linear-gradient(
+    120deg,#7436e8,#a35eff
+  );
+  color:white;
+  transition:.3s;
+  box-shadow:0 8px 30px #883cff30;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px #883cff65;
+}
+
+.btn.small {
+  padding:12px 20px;
+  font-size:14px;
+}
+
+.btn.outline {
+  background:#ffffff05;
+  border-color:#ffffff20;
+  box-shadow:none;
+}
+
+.btn.outline:hover {
+  background:#985bff15;
+  border-color:#985bff;
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  min-height:82vh;
+  gap:25px;
+  padding:90px 0;
+}
+
+.badge {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 15px;
+  border-radius:100px;
+  font-size:13px;
+  font-weight:700;
+  background:#985bff12;
+  border:1px solid #985bff40;
+  color:#ceabff;
+  margin-bottom:25px;
+}
+
+.dot {
+  width:8px;
+  height:8px;
+  background:#b37bff;
+  border-radius:50%;
+  box-shadow:0 0 15px #985bff;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity:.4;
+    transform:scale(.8);
+  }
+}
+
+h1 {
+  font-size:clamp(43px,5vw,73px);
+  line-height:1.1;
+  letter-spacing:-3px;
+  font-weight:800;
+}
+
+.gradient {
+  background:linear-gradient(
+    110deg,#d1adff,#9252ff,#c99fff
+  );
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  background-size:200% auto;
+  animation:shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to {background-position:200% center;}
+}
+
+.hero-text p {
+  color:var(--muted);
+  font-size:18px;
+  margin:25px 0 30px;
+  max-width:490px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.hero-info {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:25px;
+  color:#aaa4bb;
+  font-size:13px;
+}
+
+.visual {
+  position:relative;
+  display:grid;
+  place-items:center;
+  aspect-ratio:1;
+}
+
+.orb {
+  position:relative;
+  width:65%;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      #bd82ff55,
+      transparent 50%
+    ),
+    linear-gradient(145deg,#391970,#100b20);
+
+  box-shadow:
+    0 0 100px #843aff45,
+    inset 0 0 80px #985bff45;
+
+  border:1px solid #bc8bff60;
+
+  animation:float 5s ease-in-out infinite;
+}
+
+.orb svg {
+  width:54%;
+  filter:drop-shadow(0 0 25px #bc88ff);
+}
+
+.ring {
+  width:81%;
+  aspect-ratio:1;
+  border:1px solid #ad7aff35;
+  border-radius:50%;
+  position:absolute;
+  animation:rotate 20s linear infinite;
+}
+
+.ring.two {
+  width:98%;
+  border-style:dashed;
+  animation-direction:reverse;
+  animation-duration:35s;
+}
+
+.ring::after {
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  top:-5px;
+  left:50%;
+  background:#bc8cff;
+  box-shadow:0 0 20px #985bff;
+}
+
+@keyframes rotate {
+  to {transform:rotate(360deg);}
+}
+
+@keyframes float {
+  50% {transform:translateY(-15px);}
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#12111e;
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:28px 0;
+}
+
+.stat {
+  text-align:center;
+  padding:15px;
+  border-right:1px solid var(--line);
+}
+
+.stat:last-child {
+  border:none;
+}
+
+.stat strong {
+  display:block;
+  color:#b881ff;
+  font-size:35px;
+  font-weight:800;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:14px;
+}
+
+section {
+  padding:90px 0;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.eyebrow {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  color:#bc8fff;
+}
+
+h2 {
+  font-size:clamp(31px,4vw,48px);
+  line-height:1.2;
+  margin-top:12px;
+  letter-spacing:-1.7px;
+}
+
+.heading p {
+  color:var(--muted);
+  margin-top:15px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card,
+.panel {
+  background:linear-gradient(
+    145deg,#191429,#10101b
+  );
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:30px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:#985bff60;
+}
+
+.icon {
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  background:#985bff15;
+  border:1px solid #985bff30;
+  border-radius:16px;
+  font-size:26px;
+  margin-bottom:20px;
+}
+
+.card h3 {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:15px;
+}
+
+.globe-layout {
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+
+.globe-layout > div {
+  min-width:0;
+}
+
+#globe {
+  width:100%;
+  height:500px;
+  cursor:grab;
+  overflow:hidden;
+}
+
+.server {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:#ffffff04;
+  color:white;
+  border:1px solid #ffffff10;
+  padding:17px;
+  border-radius:15px;
+  margin:12px 0;
+  transition:.3s;
+}
+
+.server:hover,
+.server.selected {
+  border-color:#985bff;
+  background:#985bff15;
+  transform:translateX(4px);
+}
+
+.flag {
+  font-size:25px;
+  margin-right:10px;
+}
+
+.server-arrow {
+  color:#c197ff;
+  font-size:20px;
+}
+
+.note {
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+  margin-top:18px;
+}
+
+.prices {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.price-card {
+  background:linear-gradient(
+    145deg,#1a142a,#10101c
+  );
+  border:1px solid #ffffff15;
+  border-radius:25px;
+  padding:27px 22px;
+  display:flex;
+  flex-direction:column;
+  transition:.35s;
+}
+
+.price-card:hover {
+  transform:translateY(-8px);
+  border-color:#985bff;
+}
+
+.price-card.best {
+  border:1px solid #aa6aff;
+  box-shadow:0 0 45px #985bff25;
+  background:linear-gradient(
+    145deg,#30194c,#131020
+  );
+}
+
+.price-label {
+  align-self:flex-start;
+  color:#c69aff;
+  background:#985bff18;
+  border-radius:100px;
+  padding:6px 12px;
+  font-weight:700;
+  font-size:12px;
+  margin-bottom:22px;
+}
+
+.price-card h3 {
+  font-size:21px;
+}
+
+.price {
+  font-size:45px;
+  letter-spacing:-2px;
+  font-weight:800;
+  margin-top:14px;
+}
+
+.duration {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.price-card ul {
+  list-style:none;
+  margin:22px 0;
+  flex:1;
+}
+
+.price-card li {
+  font-size:14px;
+  padding:10px 0;
+  border-bottom:1px solid #ffffff08;
+  color:#ddd5ed;
+}
+
+.price-card li::before {
+  content:"✓";
+  color:#bd8aff;
+  font-weight:800;
+  margin-right:8px;
+}
+
+.price-card .btn {
+  width:100%;
+  padding:15px 10px;
+}
+
+.trial {
+  margin-top:30px;
+  padding:40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:25px;
+  background:
+    radial-gradient(
+      circle at 90% 25%,
+      #883cff40,
+      transparent 50%
+    ),
+    #191126;
+  border:1px solid #985bff55;
+  border-radius:25px;
+}
+
+.trial h3 {
+  font-size:28px;
+}
+
+.trial p {
+  color:#bfb2d2;
+  margin-top:7px;
+}
+
+.account {
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:22px;
+}
+
+.profile {
+  text-align:center;
+}
+
+.avatar {
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 18px;
+  font-size:38px;
+  background:linear-gradient(
+    135deg,#b27bff,#6522ce
+  );
+  box-shadow:0 0 35px #985bff40;
+}
+
+.profile p {
+  color:var(--muted);
+  margin:10px 0 20px;
+  font-size:14px;
+}
+
+.profile .btn {
+  width:100%;
+  padding:14px 10px;
+}
+
+.dashboard-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.status {
+  color:#c89eff;
+  background:#985bff15;
+  border:1px solid #985bff30;
+  border-radius:30px;
+  font-size:12px;
+  padding:7px 14px;
+}
+
+.account-stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+
+.account-stat {
+  padding:20px;
+  background:#ffffff04;
+  border:1px solid #ffffff0c;
+  border-radius:16px;
+}
+
+.account-stat span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.account-stat strong {
+  display:block;
+  margin-top:8px;
+  font-size:23px;
+}
+
+.device {
+  margin-top:20px;
+  padding:18px;
+  background:#ffffff04;
+  border:1px solid #ffffff10;
+  border-radius:16px;
+}
+
+.device p {
+  font-size:14px;
+  color:var(--muted);
+  margin:8px 0 15px;
+}
+
+.steps {
+  counter-reset:step;
+}
+
+.number {
+  font-size:48px;
+  font-weight:800;
+  color:#a965ff;
+  margin-bottom:15px;
+}
+
+.faq {
+  max-width:850px;
+  margin:auto;
+}
+
+details {
+  padding:21px 25px;
+  background:#12111e;
+  border:1px solid var(--line);
+  border-radius:17px;
+  margin-bottom:12px;
+}
+
+details[open] {
+  border-color:#985bff55;
+}
+
+summary {
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  list-style:none;
+}
+
+summary::-webkit-details-marker {
+  display:none;
+}
+
+summary::after {
+  content:"+";
+  color:var(--purple);
+  font-size:25px;
+}
+
+details[open] summary::after {
+  content:"−";
+}
+
+details p {
+  color:var(--muted);
+  margin-top:15px;
+}
+
+.cta {
+  padding:75px 25px;
+  border-radius:32px;
+  text-align:center;
+  background:
+    radial-gradient(
+      ellipse at 50% 110%,
+      #7c31ef60,
+      transparent 70%
+    ),
+    #161122;
+  border:1px solid #985bff35;
+  margin-bottom:80px;
+}
+
+.cta p {
+  color:var(--muted);
+  margin:20px 0 30px;
+}
+
+footer {
+  padding:35px 0;
+  border-top:1px solid var(--line);
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+footer p,
+footer a {
+  color:var(--muted);
+  font-size:14px;
+}
+
+footer a:hover {
+  color:#b985ff;
+}
+
+.telegram-float {
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(
+    135deg,#ad70ff,#722aee
+  );
+  box-shadow:0 0 30px #985bff55;
+  z-index:50;
+  transition:.3s;
+}
+
+.telegram-float:hover {
+  transform:scale(1.1);
+}
+
+@media(max-width:1050px) {
+  .prices {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .navigation {
+    gap:15px;
+  }
+}
+
+@media(max-width:850px) {
+  .navigation {
+    display:none;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:65px 0;
+    min-height:auto;
+  }
+
+  .hero-text p {
+    margin:23px auto 30px;
+  }
+
+  .actions,
+  .hero-info {
+    justify-content:center;
+  }
+
+  .visual {
+    width:min(400px,95%);
+    margin:25px auto 0;
+  }
+
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .stat {
+    border:none;
+  }
+
+  .cards,
+  .globe-layout,
+  .account {
+    grid-template-columns:1fr;
+  }
+
+  #globe {
+    height:370px;
+  }
+
+  section {
+    padding:55px 0;
+  }
+
+  .trial {
+    text-align:center;
+    justify-content:center;
+    padding:28px;
+  }
+
+  .footer-content {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:550px) {
+  nav {
+    min-height:70px;
+  }
+
+  .logo {
+    font-size:20px;
+  }
+
+  .logo svg {
+    width:30px;
+  }
+
+  h1 {
+    letter-spacing:-2px;
+  }
+
+  .btn.small {
+    font-size:12px;
+    padding:11px 12px;
+  }
+
+  .actions .btn {
+    width:100%;
+  }
+
+  .prices,
+  .account-stats {
+    grid-template-columns:1fr;
+  }
+
+  .trial .btn {
+    width:100%;
+  }
+
+  .panel {
+    padding:20px;
+  }
+
+  #globe {
+    height:290px;
+  }
+
+  .hero-text p {
+    font-size:16px;
+  }
+
+  .hero-info {
+    gap:12px;
+    font-size:12px;
+  }
+
+  .stat strong {
+    font-size:28px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+
+    <a href="#" class="logo">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path
+          d="M10 28 L32 47 L50 15 L68 47
+          L90 28 L80 73 H20 Z"
+          fill="#a465ff"/>
+        <rect x="20" y="80"
+          width="60" height="7"
+          rx="3.5" fill="#c89aff"/>
+      </svg>
+      <div>Dinasty<span>VPN</span></div>
+    </a>
+
+    <div class="navigation">
+      <a href="#features">Преимущества</a>
+      <a href="#servers">Серверы</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <a class="btn small" href="#account">
+      Личный кабинет
+    </a>
+
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+
+  <div class="hero">
+
+    <div class="hero-text">
+
+      <div class="badge">
+        <span class="dot"></span>
+        3 дня бесплатно
+      </div>
+
+      <h1>
+        Свобода<br>
+        в каждом<br>
+        <span class="gradient">подключении.</span>
+      </h1>
+
+      <p>
+        DinastyVPN — пять стран, до трёх устройств
+        и удобное управление через Telegram.
+        Начни с бесплатных трёх дней.
+      </p>
+
+      <div class="actions">
+
+        <a href="https://t.me/dinastyvpn_bot"
+           class="btn">
+          🎁 Попробовать бесплатно
+        </a>
+
+        <a href="#pricing" class="btn outline">
+          Смотреть тарифы
+        </a>
+
+      </div>
+
+      <div class="hero-info">
+        <span>✓ От 25 ₽</span>
+        <span>✓ 5 стран</span>
+        <span>✓ 3 устройства</span>
+      </div>
+
+    </div>
+
+    <div class="visual" aria-hidden="true">
+
+      <div class="ring"></div>
+      <div class="ring two"></div>
+
+      <div class="orb">
+
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="crown"
+              x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"
+                stop-color="#ffffff"/>
+              <stop offset="100%"
+                stop-color="#b579ff"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M10 28 L32 47 L50 15
+            L68 47 L90 28 L80 73 H20 Z"
+            fill="url(#crown)"/>
+
+          <rect x="20" y="80"
+            width="60" height="7"
+            rx="3.5" fill="url(#crown)"/>
+
+          <circle cx="10" cy="25"
+            r="4" fill="white"/>
+
+          <circle cx="50" cy="12"
+            r="4" fill="white"/>
+
+          <circle cx="90" cy="25"
+            r="4" fill="white"/>
+        </svg>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- СТАТИСТИКА -->
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong>5</strong>
+      <span>Стран</span>
+    </div>
+
+    <div class="stat">
+      <strong>3</strong>
+      <span>Устройства</span>
+    </div>
+
+    <div class="stat">
+      <strong>25 ₽</strong>
+      <span>Минимальная цена</span>
+    </div>
+
+    <div class="stat">
+      <strong>3 дня</strong>
+      <span>Бесплатно</span>
+    </div>
+
+  </div>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+
+  <section id="features">
+
+    <div class="heading">
+      <div class="eyebrow">ПРЕИМУЩЕСТВА</div>
+
+      <h2>
+        Почему
+        <span class="gradient">DinastyVPN?</span>
+      </h2>
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="icon">🌍</div>
+        <h3>5 стран</h3>
+        <p>
+          Германия, Финляндия, США,
+          Польша и Нидерланды.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📱</div>
+        <h3>До 3 устройств</h3>
+        <p>
+          Используй одну подписку
+          на трёх своих устройствах.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">⚡</div>
+        <h3>VLESS</h3>
+        <p>
+          Подключение с использованием
+          протокола VLESS.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🎁</div>
+        <h3>Бесплатный период</h3>
+        <p>
+          Попробуй DinastyVPN бесплатно
+          в течение трёх дней.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">💳</div>
+        <h3>Доступные цены</h3>
+        <p>
+          Подписка от 25 рублей.
+          Выбирай удобный срок подключения.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">✈️</div>
+        <h3>Telegram-бот</h3>
+        <p>
+          Покупай и продлевай подписку
+          через Telegram.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ИНТЕРАКТИВНЫЙ ГЛОБУС -->
+
+  <section id="servers">
+
+    <div class="heading">
+
+      <div class="eyebrow">GLOBAL NETWORK</div>
+
+      <h2>
+        Выбери свою
+        <span class="gradient">страну</span>
+      </h2>
+
+      <p>
+        Вращай глобус или нажми на страну.
+      </p>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="globe-layout">
+
+        <div id="globe"></div>
+
+        <div>
+
+          <h3>🌐 Доступные страны</h3>
+
+          <div id="server-list"></div>
+
+          <p class="note" id="selected-server">
+            Выбери страну на карте
+          </p>
+
+          <a
+            href="https://t.me/dinastyvpn_bot"
+            class="btn"
+            style="width:100%;margin-top:20px">
+            Подключить VPN
+          </a>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        Метки показывают страны расположения серверов,
+        а не точные адреса оборудования.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ТАРИФЫ -->
+
+  <section id="pricing">
+
+    <div class="heading">
+
+      <div class="eyebrow">SUBSCRIPTIONS</div>
+
+      <h2>
+        Выбери свой
+        <span class="gradient">тариф</span>
+      </h2>
+
+      <p>
+        Все тарифы поддерживают до трёх устройств.
+      </p>
+
+    </div>
+
+    <div class="prices" id="prices"></div>
+
+    <p class="note">
+      Оформление и оплата подписки через Telegram-бота.
+    </p>
+
+    <div class="trial">
+
+      <div>
+        <h3>🎁 3 дня бесплатно!</h3>
+
+        <p>
+          Попробуй DinastyVPN перед покупкой подписки.
+        </p>
+      </div>
+
+      <a
+        href="https://t.me/dinastyvpn_bot"
+        class="btn">
+        Получить 3 дня бесплатно
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ЛИЧНЫЙ КАБИНЕТ -->
+
+  <section id="account">
+
+    <div class="heading">
+
+      <div class="eyebrow">PERSONAL ACCOUNT</div>
+
+      <h2>
+        Личный
+        <span class="gradient">кабинет</span>
+      </h2>
+
+      <p>
+        Управление подпиской DinastyVPN
+      </p>
+
+    </div>
+
+    <div class="account">
+
+      <div class="panel profile">
+
+        <div class="avatar">👑</div>
+
+        <h3>Гость</h3>
+
+        <p>
+          Профиль доступен в Telegram-боте
+        </p>
+
+        <a
+          href="https://t.me/dinastyvpn_bot"
+          class="btn">
+          Открыть Telegram
+        </a>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="dashboard-header">
+
+          <h3>💎 Моя подписка</h3>
+
+          <span class="status">
+            Данные в Telegram
+          </span>
+
+        </div>
+
+        <div class="account-stats">
+
+          <div class="account-stat">
+            <span>Тариф</span>
+            <strong>—</strong>
+          </div>
+
+          <div class="account-stat">
+            <span>Осталось дней</span>
+            <strong>—</strong>
+          </div>
+
+          <div class="account-stat">
+            <span>Устройства</span>
+            <strong>— / 3</strong>
+          </div>
+
+        </div>
+
+        <div class="actions">
+
+          <a
+            href="https://t.me/dinastyvpn_bot"
+            class="btn">
+            Продлить подписку
+          </a>
+
+          <a
+            href="https://t.me/dinastyvpn_bot"
+            class="btn outline">
+            Управление подпиской
+          </a>
+
+        </div>
+
+        <div class="device">
+
+          <strong>📱 Мои устройства</strong>
+
+          <p>
+            Просмотр подписки и подключение
+            устройств доступны через Telegram.
+          </p>
+
+          <a
+            href="https://t.me/dinastyvpn_bot"
+            class="btn small outline">
+            + Подключить устройство
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ИНСТРУКЦИЯ -->
+
+  <section id="connect">
+
+    <div class="heading">
+
+      <div class="eyebrow">БЫСТРЫЙ СТАРТ</div>
+
+      <h2>
+        Всего
+        <span class="gradient">три шага</span>
+      </h2>
+
+    </div>
+
+    <div class="cards steps">
+
+      <div class="card">
+        <div class="number">01</div>
+        <h3>Открой Telegram</h3>
+        <p>
+          Перейди в @dinastyvpn_bot
+          и нажми кнопку «Старт».
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="number">02</div>
+        <h3>Выбери тариф</h3>
+        <p>
+          Оформи подписку или воспользуйся
+          бесплатным периодом на 3 дня.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="number">03</div>
+        <h3>Подключись</h3>
+        <p>
+          Следуй инструкциям Telegram-бота
+          для своего устройства.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+
+  <section id="faq">
+
+    <div class="heading">
+
+      <div class="eyebrow">FAQ</div>
+
+      <h2>
+        Частые
+        <span class="gradient">вопросы</span>
+      </h2>
+
+    </div>
+
+    <div class="faq">
+
+      <details>
+        <summary>
+          Сколько стоит DinastyVPN?
+        </summary>
+        <p>
+          7 дней — 25 ₽, 1 месяц — 75 ₽,
+          3 месяца — 200 ₽,
+          6 месяцев — 350 ₽.
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Есть ли бесплатный период?
+        </summary>
+        <p>
+          Да. Доступен бесплатный пробный
+          период на 3 дня. Условия уточняй
+          в Telegram-боте.
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Сколько устройств можно подключить?
+        </summary>
+        <p>
+          Одна подписка позволяет подключить
+          до трёх устройств.
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Какие страны доступны?
+        </summary>
+        <p>
+          Германия, Финляндия, США,
+          Польша и Нидерланды.
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Как оплатить подписку?
+        </summary>
+        <p>
+          Выбери подходящий тариф и перейди
+          в Telegram-бот @dinastyvpn_bot.
+          Следуй инструкциям для оплаты.
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Как продлить подписку?
+        </summary>
+        <p>
+          Открой Telegram-бота и выбери
+          доступный вариант продления подписки.
+        </p>
+      </details>
+
+      <details>
+        <summary>
+          Какой протокол используется?
+        </summary>
+        <p>
+          Сервис использует протокол VLESS.
+        </p>
+      </details>
+
+    </div>
+
+  </section>
+
+  <!-- ФИНАЛЬНЫЙ БАННЕР -->
+
+  <div class="cta">
+
+    <div class="eyebrow">DINASTYVPN</div>
+
+    <h2>
+      Твой интернет.<br>
+      <span class="gradient">Твои правила.</span>
+    </h2>
+
+    <p>
+      Попробуй DinastyVPN бесплатно на 3 дня.
+    </p>
+
+    <a
+      href="https://t.me/dinastyvpn_bot"
+      class="btn">
+      👑 Подключить DinastyVPN
+    </a>
+
+  </div>
+
+</main>
+
+<footer>
+
+  <div class="container footer-content">
+
+    <div class="logo">
+      <div>Dinasty<span>VPN</span></div>
+    </div>
+
+    <p>
+      © <span id="year"></span> DinastyVPN
+    </p>
+
+    <a href="https://t.me/dinastyvpn_bot">
+      @dinastyvpn_bot
+    </a>
+
+  </div>
+
+</footer>
+
+<a
+  class="telegram-float"
+  href="https://t.me/dinastyvpn_bot"
+  aria-label="Открыть Telegram">
+
+  <svg width="28" height="28"
+       viewBox="0 0 24 24"
+       fill="white">
+    <path d="M21.8 3.1 18.6 20c-.2 1.2-.9
+    1.5-1.9 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1
+    .5l.4-5.1 9.4-8.5c.4-.4-.1-.6-.6-.3L5.9
+    13.5.9 12c-1.1-.3-1.1-1.1.2-1.6L20.5
+    3c.9-.3 1.5.2 1.3.1Z"/>
+  </svg>
+
+</a>
+
+<script>
+
+const bot = "https://t.me/dinastyvpn_bot";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// ТАРИФЫ
+
+const plans = [
+
+  {
+    name:"MINI",
+    price:25,
+    duration:"7 дней",
+    label:"⚡ На неделю",
+    saving:0,
+    best:false
+  },
+
+  {
+    name:"START",
+    price:75,
+    duration:"1 месяц",
+    label:"💜 Базовый",
+    saving:0,
+    best:false
+  },
+
+  {
+    name:"PREMIUM",
+    price:200,
+    duration:"3 месяца",
+    label:"🔥 Экономия 11%",
+    saving:25,
+    best:false
+  },
+
+  {
+    name:"ULTIMATE",
+    price:350,
+    duration:"6 месяцев",
+    label:"👑 Самый выгодный",
+    saving:100,
+    best:true
+  }
+
+];
+
+const prices = document.getElementById("prices");
+
+plans.forEach(plan => {
+
+  const card = document.createElement("article");
+
+  card.className =
+    "price-card" + (plan.best ? " best" : "");
+
+  card.innerHTML = `
+
+    <div class="price-label">
+      ${plan.label}
+    </div>
+
+    <h3>${plan.name}</h3>
+
+    <div class="price">
+      ${plan.price} ₽
+    </div>
+
+    <div class="duration">
+      за ${plan.duration}
+    </div>
+
+    <ul>
+
+      <li>До 3 устройств</li>
+      <li>5 стран</li>
+      <li>Протокол VLESS</li>
+      <li>Управление в Telegram</li>
+
+      ${plan.saving > 0
+        ? `<li style="color:#70efb5">
+             Экономия ${plan.saving} ₽
+           </li>`
+        : ""}
+
+    </ul>
+
+    <a href="${bot}"
+       class="btn ${plan.best ? "" : "outline"}">
+      Купить за ${plan.price} ₽
+    </a>
+
+  `;
+
+  prices.appendChild(card);
+
+});
+
+// СТРАНЫ
+
+const countries = [
+
+  {
+    name:"Германия",
+    flag:"🇩🇪",
+    lat:51.16,
+    lng:10.45
+  },
+
+  {
+    name:"Финляндия",
+    flag:"🇫🇮",
+    lat:64.0,
+    lng:26.0
+  },
+
+  {
+    name:"США",
+    flag:"🇺🇸",
+    lat:39.82,
+    lng:-98.58
+  },
+
+  {
+    name:"Польша",
+    flag:"🇵🇱",
+    lat:52.0,
+    lng:19.14
+  },
+
+  {
+    name:"Нидерланды",
+    flag:"🇳🇱",
+    lat:52.13,
+    lng:5.29
+  }
+
+];
+
+const globeElement =
+  document.getElementById("globe");
+
+const serverList =
+  document.getElementById("server-list");
+
+let globe = null;
+
+function selectCountry(country, button) {
+
+  document.querySelectorAll(".server")
+    .forEach(item => {
+      item.classList.remove("selected");
+      item.setAttribute("aria-pressed","false");
+    });
+
+  button.classList.add("selected");
+
+  button.setAttribute("aria-pressed","true");
+
+  document.getElementById(
+    "selected-server"
+  ).textContent =
+    `${country.flag} ${country.name}`;
+
+  if (globe) {
+
+    globe.controls().autoRotate = false;
+
+    globe.pointOfView({
+
+      lat:country.lat,
+      lng:country.lng,
+      altitude:1.25
+
+    }, 1200);
+
+  }
+
+}
+
+countries.forEach(country => {
+
+  const button = document.createElement("button");
+
+  button.className = "server";
+
+  button.type = "button";
+
+  button.setAttribute("aria-pressed","false");
+
+  button.innerHTML = `
+
+    <span>
+      <span class="flag">${country.flag}</span>
+      ${country.name}
+    </span>
+
+    <span class="server-arrow">→</span>
+
+  `;
+
+  button.addEventListener("click", () => {
+
+    selectCountry(country,button);
+
+  });
+
+  serverList.appendChild(button);
+
+});
+
+// ИНТЕРАКТИВНЫЙ 3D-ГЛОБУС
+
+try {
+
+  if (typeof Globe !== "function") {
+    throw new Error("Globe library unavailable");
+  }
+
+  globe = Globe()(globeElement)
+
+    .width(globeElement.clientWidth)
+
+    .height(globeElement.clientHeight)
+
+    .backgroundColor("rgba(0,0,0,0)")
+
+    .globeImageUrl(
+      "https://unpkg.com/three-globe/example/img/earth-night.jpg"
+    )
+
+    .showAtmosphere(true)
+
+    .atmosphereColor("#985bff")
+
+    .atmosphereAltitude(0.19)
+
+    .pointsData(countries)
+
+    .pointLat("lat")
+
+    .pointLng("lng")
+
+    .pointColor(() => "#c89aff")
+
+    .pointAltitude(0.06)
+
+    .pointRadius(0.6)
+
+    .pointLabel(country => country.name)
+
+    .ringsData(countries)
+
+    .ringLat("lat")
+
+    .ringLng("lng")
+
+    .ringColor(() => "#ae71ff")
+
+    .ringMaxRadius(3)
+
+    .ringPropagationSpeed(2)
+
+    .ringRepeatPeriod(1800)
+
+    .onPointClick(country => {
+
+      const index = countries.indexOf(country);
+
+      const button =
+        serverList.querySelectorAll(".server")[index];
+
+      if (button) {
+        selectCountry(country,button);
+      }
+
+    });
+
+  globe.pointOfView({
+
+    lat:43,
+    lng:5,
+    altitude:2.2
+
+  });
+
+  globe.controls().autoRotate =
+    !window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+  globe.controls().autoRotateSpeed = 0.6;
+
+  globe.controls().enableZoom = true;
+
+  window.addEventListener("resize", () => {
+
+    globe
+      .width(globeElement.clientWidth)
+      .height(globeElement.clientHeight);
+
+  });
+
+} catch (error) {
+
+  globe = null;
+
+  globeElement.innerHTML = `
+
+    <div style="
+      display:grid;
+      place-items:center;
+      height:100%;
+      font-size:110px;
+    ">
+      🌍
+    </div>
+
+  `;
+
+}
+
+</script>
+
+</body>
+</html>
